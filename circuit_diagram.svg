@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1140" width="1600" height="1140" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
   <defs>
     <!-- Subtle engineering grid -->
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="0.6"/>
     </pattern>
+    <!-- Breadboard hole pattern -->
+    <pattern id="bb-holes" width="15" height="22" patternUnits="userSpaceOnUse">
+      <rect x="4" y="8" width="5" height="5" rx="1" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.6"/>
+    </pattern>
     <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
     </filter>
-    <!-- Resistor symbol (horizontal, width 60) -->
+    <!-- Resistor symbol (horizontal, width 62) -->
     <g id="resistor-h">
       <line x1="0" y1="0" x2="12" y2="0" stroke="#475569" stroke-width="2.5"/>
       <polyline points="12,0 16,-7 22,7 28,-7 34,7 40,-7 46,7 50,0" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
@@ -17,340 +21,387 @@
   </defs>
 
   <!-- Background -->
-  <rect width="1600" height="1120" fill="#F8FAFC"/>
-  <rect width="1600" height="1120" fill="url(#grid)"/>
+  <rect width="1600" height="1140" fill="#F8FAFC"/>
+  <rect width="1600" height="1140" fill="url(#grid)"/>
 
   <!-- Header & Critical Safety Banner -->
-  <rect x="24" y="18" width="1552" height="106" rx="10" fill="#0F172A" filter="url(#shadow)"/>
-  <text x="48" y="50" fill="#F8FAFC" font-size="22" font-weight="700">Smart Health &amp; Well-Being Monitoring System — Wiring Schematic (ESP32S 38-Pin)</text>
-  <text x="48" y="75" fill="#94A3B8" font-size="13">Ref: Smart_Health_Wellbeing_Project_Detailed_Guide.docx • Educational prototype only (not a medical diagnostic device)</text>
-  <rect x="48" y="86" width="1504" height="28" rx="5" fill="#7F1D1D" stroke="#EF4444" stroke-width="1"/>
-  <text x="64" y="105" fill="#FEE2E2" font-size="12.5" font-weight="600">CRITICAL SAFETY: Power OFF before wiring • NEVER apply 5V to ESP32 GPIO or 3V3 pin • Use 5V USB POWER BANK ONLY (never PC/mains) for AD8232 electrode demos • Verify board silkscreen &amp; module 3.3V rating</text>
+  <rect x="24" y="16" width="1552" height="106" rx="10" fill="#0F172A" filter="url(#shadow)"/>
+  <text x="48" y="48" fill="#F8FAFC" font-size="22" font-weight="700">Smart Health &amp; Well-Being System — Single-Side Breadboard Edge Schematic (ESP32S 38-Pin)</text>
+  <text x="48" y="72" fill="#94A3B8" font-size="13">Matches smart_health_monitor.ino (USE_SINGLE_SIDE_PINS = 1) &amp; README.md • Educational prototype only (not a medical device)</text>
+  <rect x="48" y="84" width="1504" height="28" rx="5" fill="#7F1D1D" stroke="#EF4444" stroke-width="1"/>
+  <text x="64" y="102" fill="#FEE2E2" font-size="12" font-weight="600">CRITICAL SAFETY: Power OFF before wiring • NEVER apply 5V to GPIO or 3V3 • GPIO 12 MUST stay LOW at boot (Red LED→GND only!) • Battery Power Bank ONLY for AD8232 electrode demos</text>
 
-  <!-- ==================== POWER RAILS ==================== -->
-  <!-- 3.3V Power Rail (Red) -->
-  <polyline points="800,208 800,152 36,152 36,830" fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
-  <polyline points="800,152 1525,152 1525,335" fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="800" cy="152" r="5" fill="#DC2626"/>
-  <rect x="688" y="138" width="224" height="24" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
-  <text x="800" y="154" text-anchor="middle" fill="#B91C1C" font-size="12" font-weight="700">3.3V RAIL (From ESP32 3V3 Pin)</text>
+  <!-- ==================== GLOBAL 3.3V & GND POWER RAILS ==================== -->
+  <!-- Top 3.3V Rail (Red) -->
+  <polyline points="520,235 520,150 36,150 36,830" fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="520,150 1528,150 1528,335" fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="520" cy="150" r="5" fill="#DC2626"/>
+  <rect x="700" y="136" width="240" height="24" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="820" y="152" text-anchor="middle" fill="#B91C1C" font-size="11.5" font-weight="700">3.3V RAIL (From ESP32 3V3 via Breadboard +)</text>
 
-  <!-- Common GND Rail (Charcoal/Black) -->
-  <polyline points="910,780 910,932 58,932 58,255" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-  <polyline points="910,932 1495,932 1495,275" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="910" cy="932" r="5" fill="#1E293B"/>
-  <rect x="690" y="920" width="220" height="24" rx="12" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="800" y="936" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">COMMON GND RAIL (All Modules)</text>
+  <!-- Bottom Common GND Rail (Charcoal/Black) -->
+  <polyline points="540,700 540,972 58,972 58,280" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="540,972 1500,972 1500,275" fill="none" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="540" cy="972" r="5" fill="#1E293B"/>
+  <rect x="700" y="960" width="230" height="24" rx="12" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="815" y="976" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">COMMON GND RAIL (All Modules)</text>
 
-  <!-- ==================== CENTER: ESP32S 38-PIN ==================== -->
-  <!-- 5V USB Power Bank -->
+  <!-- ==================== CENTER: BREADBOARD + EDGE-MOUNTED ESP32S ==================== -->
+  <!-- 830-Point Breadboard Body (ends at x=755 so ESP32 overhangs right edge!) -->
   <g filter="url(#shadow)">
-    <rect x="605" y="810" width="280" height="86" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-    <text x="745" y="834" text-anchor="middle" fill="#9A3412" font-size="13.5" font-weight="700">5V USB Power Bank (Battery-Only)</text>
-    <text x="745" y="854" text-anchor="middle" fill="#C2410C" font-size="11">USB-A to Micro-USB Type-B Data Cable</text>
-    <text x="745" y="874" text-anchor="middle" fill="#9A3412" font-size="10.5" font-weight="600">DO NOT connect to PC/mains during ECG demo</text>
-  </g>
-  <!-- USB connection to ESP32 -->
-  <line x1="720" y1="810" x2="720" y2="780" stroke="#EA580C" stroke-width="4"/>
-  <text x="708" y="798" text-anchor="end" fill="#C2410C" font-size="11" font-weight="700">5V Micro-USB</text>
+    <rect x="498" y="190" width="258" height="565" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+    <!-- Breadboard top label -->
+    <rect x="506" y="198" width="242" height="22" rx="4" fill="#E2E8F0"/>
+    <text x="627" y="213" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">830-POINT BREADBOARD (Edge View)</text>
 
-  <!-- ESP32S Main Body -->
-  <g filter="url(#shadow)">
-    <rect x="620" y="220" width="360" height="550" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2.5"/>
-    <!-- PCB Antenna area -->
-    <rect x="710" y="232" width="180" height="44" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1"/>
-    <path d="M 730 264 L 730 244 L 750 244 L 750 264 L 770 264 L 770 244 L 790 244 L 790 264 L 810 264 L 810 244 L 830 244 L 830 264 L 850 264 L 850 244 L 870 244" fill="none" stroke="#94A3B8" stroke-width="2"/>
-    <text x="800" y="302" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700">ESP32S (38-Pin DevKit)</text>
-    <text x="800" y="322" text-anchor="middle" fill="#94A3B8" font-size="12">ESP-WROOM-32 • 3.3V Logic</text>
-    <rect x="646" y="336" width="308" height="40" rx="5" fill="#334155"/>
-    <text x="800" y="353" text-anchor="middle" fill="#FDE047" font-size="11" font-weight="600">Verify exact GPIO labels on board silkscreen!</text>
-    <text x="800" y="369" text-anchor="middle" fill="#CBD5E1" font-size="10.5">GPIO numbers ≠ physical pin positions across clones</text>
+    <!-- Left Power Bus Strip (+ 3.3V Red / - GND Black) -->
+    <rect x="508" y="226" width="44" height="518" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="520" y1="230" x2="520" y2="738" stroke="#DC2626" stroke-width="2"/>
+    <line x1="540" y1="230" x2="540" y2="738" stroke="#1E293B" stroke-width="2"/>
+    <text x="520" y="732" text-anchor="middle" fill="#DC2626" font-size="13" font-weight="800">+</text>
+    <text x="540" y="732" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="800">−</text>
 
-    <!-- Top & Bottom Power Terminals on ESP32 -->
-    <rect x="765" y="208" width="70" height="22" rx="4" fill="#DC2626"/>
-    <text x="800" y="223" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">3V3</text>
+    <!-- Terminal Tie-Point Area (a..e columns) -->
+    <rect x="560" y="226" width="186" height="518" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="564" y="242" width="176" height="480" fill="url(#bb-holes)"/>
+    <text x="572" y="238" fill="#64748B" font-size="9.5" font-weight="700">a</text>
+    <text x="602" y="238" fill="#64748B" font-size="9.5" font-weight="700">b</text>
+    <text x="632" y="238" fill="#64748B" font-size="9.5" font-weight="700">c</text>
+    <text x="662" y="238" fill="#64748B" font-size="9.5" font-weight="700">d</text>
+    <text x="692" y="238" fill="#64748B" font-size="9.5" font-weight="700">e</text>
+    <text x="730" y="238" fill="#94A3B8" font-size="9" font-weight="700">EDGE</text>
 
-    <rect x="690" y="758" width="60" height="22" rx="4" fill="#EA580C"/>
-    <text x="720" y="773" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">USB 5V</text>
-
-    <rect x="883" y="758" width="54" height="22" rx="4" fill="#0F172A" stroke="#94A3B8" stroke-width="1"/>
-    <text x="910" y="773" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GND</text>
-
-    <!-- Left Side ESP32 Pins -->
-    <rect x="608" y="420" width="94" height="26" rx="4" fill="#2563EB"/>
-    <text x="655" y="437" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">GPIO 21 (SDA)</text>
-
-    <rect x="608" y="470" width="94" height="26" rx="4" fill="#0D9488"/>
-    <text x="655" y="487" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">GPIO 22 (SCL)</text>
-
-    <rect x="608" y="640" width="94" height="26" rx="4" fill="#7C3AED"/>
-    <text x="655" y="657" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">GPIO 4 (DATA)</text>
-
-    <!-- Right Side ESP32 Pins -->
-    <rect x="898" y="395" width="94" height="24" rx="4" fill="#D97706"/>
-    <text x="945" y="411" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GPIO 34 (ADC)</text>
-
-    <rect x="898" y="430" width="94" height="24" rx="4" fill="#0891B2"/>
-    <text x="945" y="446" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GPIO 32 (LO+)</text>
-
-    <rect x="898" y="465" width="94" height="24" rx="4" fill="#0284C7"/>
-    <text x="945" y="481" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GPIO 33 (LO−)</text>
-
-    <rect x="898" y="545" width="94" height="24" rx="4" fill="#DB2777"/>
-    <text x="945" y="561" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GPIO 25 (BUZ)</text>
-
-    <rect x="898" y="635" width="94" height="24" rx="4" fill="#DC2626"/>
-    <text x="945" y="651" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GPIO 26 (RED)</text>
-
-    <rect x="898" y="705" width="94" height="24" rx="4" fill="#16A34A"/>
-    <text x="945" y="721" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GPIO 27 (GRN)</text>
-
-    <!-- Wi-Fi / Blynk note inside ESP32 -->
-    <rect x="650" y="695" width="210" height="44" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
-    <text x="755" y="714" text-anchor="middle" fill="#38BDF8" font-size="11.5" font-weight="700">2.4 GHz Wi-Fi → Blynk Cloud</text>
-    <text x="755" y="730" text-anchor="middle" fill="#94A3B8" font-size="10.5">Datastreams V0–V6 (Android App)</text>
+    <!-- Right edge drop-off highlight -->
+    <line x1="756" y1="194" x2="756" y2="751" stroke="#475569" stroke-width="3" stroke-dasharray="6,3"/>
   </g>
 
-  <!-- ==================== LEFT MODULES (I2C + DHT22) ==================== -->
-  <!-- Shared I2C Bus Vertical Trunks -->
-  <!-- SDA trunk at x=475 (Blue) -->
-  <polyline points="608,433 475,433 475,260" fill="none" stroke="#2563EB" stroke-width="2.5"/>
-  <polyline points="475,433 475,605" fill="none" stroke="#2563EB" stroke-width="2.5"/>
-  <circle cx="475" cy="433" r="4.5" fill="#2563EB"/>
-
-  <!-- SCL trunk at x=515 (Teal) -->
-  <polyline points="608,483 515,483 515,295" fill="none" stroke="#0D9488" stroke-width="2.5"/>
-  <polyline points="515,483 515,640" fill="none" stroke="#0D9488" stroke-width="2.5"/>
-  <circle cx="515" cy="483" r="4.5" fill="#0D9488"/>
-
-  <!-- Bus labels -->
-  <rect x="440" y="182" width="110" height="22" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
-  <text x="495" y="197" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="700">Shared I²C Bus</text>
-
-  <!-- 1. MAX30102 Breakout -->
+  <!-- ESP32S Mounted ON THE RIGHT EDGE of Breadboard (x=665..910) -->
   <g filter="url(#shadow)">
-    <rect x="95" y="210" width="275" height="125" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-    <rect x="95" y="210" width="275" height="28" rx="8" fill="#DBEAFE"/>
-    <text x="232" y="229" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="700">MAX30102 Pulse &amp; SpO₂ (0x57)</text>
-    <text x="232" y="256" text-anchor="middle" fill="#475569" font-size="11">Optical finger pulse &amp; SpO₂ estimate</text>
-    <text x="232" y="274" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Verify VIN supports 3.3V &amp; I²C pull-up ≤3.3V</text>
-    <text x="232" y="294" text-anchor="middle" fill="#64748B" font-size="10.5">Library: SparkFun MAX3010x + Example 8</text>
-    <text x="232" y="316" text-anchor="middle" fill="#64748B" font-size="10.5">Keep finger still; service FIFO continuously</text>
+    <!-- Overhang warning box on right side -->
+    <rect x="758" y="218" width="194" height="528" rx="8" fill="#FEF2F2" fill-opacity="0.75" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="6,4"/>
 
-    <!-- Left power pins -->
-    <text x="106" y="259" fill="#DC2626" font-size="11" font-weight="700">VIN</text>
+    <!-- ESP32S PCB -->
+    <rect x="668" y="218" width="218" height="528" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2.5"/>
+    <!-- PCB Wi-Fi Antenna -->
+    <rect x="728" y="228" width="106" height="36" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1"/>
+    <path d="M 740 256 L 740 238 L 754 238 L 754 256 L 768 256 L 768 238 L 782 238 L 782 256 L 796 256 L 796 238 L 810 238 L 810 256 L 824 256" fill="none" stroke="#94A3B8" stroke-width="1.8"/>
+
+    <!-- Overhang text in visible right margin -->
+    <text x="918" y="252" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="700">OVERHANG</text>
+    <text x="918" y="267" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="600">EDGE</text>
+    <text x="918" y="282" text-anchor="middle" fill="#991B1B" font-size="9.5">(Blocked /</text>
+    <text x="918" y="294" text-anchor="middle" fill="#991B1B" font-size="9.5">Unused)</text>
+
+    <!-- ESP32 Labels -->
+    <text x="808" y="332" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700">ESP32S</text>
+    <text x="808" y="350" text-anchor="middle" fill="#94A3B8" font-size="11">38-Pin DevKit</text>
+    <rect x="744" y="364" width="132" height="54" rx="5" fill="#334155"/>
+    <text x="810" y="382" text-anchor="middle" fill="#FDE047" font-size="10" font-weight="700">Match YOUR board's</text>
+    <text x="810" y="396" text-anchor="middle" fill="#FDE047" font-size="10" font-weight="700">GPIO silkscreen!</text>
+    <text x="810" y="410" text-anchor="middle" fill="#CBD5E1" font-size="9">(34 may be near 35/32)</text>
+
+    <!-- Unused Right-Side Overhang Pins (muted) -->
+    <rect x="846" y="444" width="44" height="20" rx="3" fill="#475569" opacity="0.65"/>
+    <text x="868" y="458" text-anchor="middle" fill="#CBD5E1" font-size="9.5">21</text>
+    <rect x="846" y="472" width="44" height="20" rx="3" fill="#475569" opacity="0.65"/>
+    <text x="868" y="486" text-anchor="middle" fill="#CBD5E1" font-size="9.5">22</text>
+    <rect x="846" y="500" width="44" height="20" rx="3" fill="#475569" opacity="0.65"/>
+    <text x="868" y="514" text-anchor="middle" fill="#CBD5E1" font-size="9.5">4</text>
+    <rect x="846" y="528" width="44" height="20" rx="3" fill="#475569" opacity="0.65"/>
+    <text x="868" y="542" text-anchor="middle" fill="#CBD5E1" font-size="9.5">TX/RX</text>
+    <text x="918" y="498" text-anchor="middle" fill="#B91C1C" font-size="9.5" font-weight="700">Off Edge</text>
+
+    <!-- Wi-Fi / Blynk Badge inside ESP32 -->
+    <rect x="746" y="616" width="128" height="44" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+    <text x="810" y="634" text-anchor="middle" fill="#38BDF8" font-size="10.5" font-weight="700">2.4 GHz Wi-Fi</text>
+    <text x="810" y="650" text-anchor="middle" fill="#94A3B8" font-size="9.5">Blynk V0–V6</text>
+
+    <!-- Micro-USB Port at bottom of ESP32 -->
+    <rect x="744" y="732" width="66" height="22" rx="4" fill="#EA580C"/>
+    <text x="777" y="747" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">Micro-USB</text>
+
+    <!-- USABLE LEFT-SIDE HEADER PINS (Inserted into Breadboard!) -->
+    <!-- 3V3 -->
+    <rect x="652" y="224" width="84" height="22" rx="4" fill="#DC2626"/>
+    <text x="694" y="239" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">3V3</text>
+
+    <!-- GPIO 25 (DHT22) -->
+    <rect x="652" y="274" width="84" height="22" rx="4" fill="#7C3AED"/>
+    <text x="694" y="289" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">25 (DHT22)</text>
+
+    <!-- GPIO 26 (I2C SDA) -->
+    <rect x="652" y="344" width="84" height="22" rx="4" fill="#2563EB"/>
+    <text x="694" y="359" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">26 (SDA)</text>
+
+    <!-- GPIO 27 (I2C SCL) -->
+    <rect x="652" y="384" width="84" height="22" rx="4" fill="#0D9488"/>
+    <text x="694" y="399" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">27 (SCL)</text>
+
+    <!-- GPIO 34 (ECG OUT) -->
+    <rect x="652" y="428" width="84" height="22" rx="4" fill="#D97706"/>
+    <text x="694" y="443" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">34 (ECG)</text>
+
+    <!-- GPIO 35 (ECG LO+) -->
+    <rect x="652" y="468" width="84" height="22" rx="4" fill="#0891B2"/>
+    <text x="694" y="483" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">35 (LO+)</text>
+
+    <!-- GPIO 32 (ECG LO-) -->
+    <rect x="652" y="508" width="84" height="22" rx="4" fill="#0284C7"/>
+    <text x="694" y="523" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">32 (LO−)</text>
+
+    <!-- GPIO 13 (Buzzer) -->
+    <rect x="652" y="548" width="84" height="22" rx="4" fill="#DB2777"/>
+    <text x="694" y="563" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">13 (BUZ)</text>
+
+    <!-- GPIO 14 (Green LED) -->
+    <rect x="652" y="588" width="84" height="22" rx="4" fill="#16A34A"/>
+    <text x="694" y="603" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">14 (GRN)</text>
+
+    <!-- GPIO 12 (Red LED - Boot Low) -->
+    <rect x="652" y="628" width="84" height="22" rx="4" fill="#DC2626"/>
+    <text x="694" y="643" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">12 (RED*)</text>
+
+    <!-- GND -->
+    <rect x="652" y="688" width="84" height="22" rx="4" fill="#0F172A" stroke="#94A3B8" stroke-width="1"/>
+    <text x="694" y="703" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">GND</text>
+  </g>
+
+  <!-- Breadboard internal jumpers: 3V3 -> + rail, GND -> - rail -->
+  <line x1="652" y1="235" x2="520" y2="235" stroke="#DC2626" stroke-width="2.5"/>
+  <circle cx="520" cy="235" r="4" fill="#DC2626"/>
+  <line x1="652" y1="699" x2="540" y2="699" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="540" cy="699" r="4" fill="#1E293B"/>
+
+  <!-- ==================== LEFT MODULES (DHT22 TOP, THEN I2C) ==================== -->
+  <!-- 1. DHT22 / AM2302 (Top-Left so GPIO 25 doesn't cross I2C!) -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="190" width="275" height="165" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="95" y="190" width="275" height="28" rx="8" fill="#EDE9FE"/>
+    <text x="232" y="209" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="700">DHT22 / AM2302 (3-Pin Module)</text>
+    <text x="232" y="236" text-anchor="middle" fill="#475569" font-size="11">Room Temperature &amp; Humidity</text>
+    <text x="232" y="256" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Check module silkscreen (+ / OUT / −)</text>
+    <text x="232" y="276" text-anchor="middle" fill="#64748B" font-size="10.5">Verify 3.3V support; 3-pin board usually</text>
+    <text x="232" y="291" text-anchor="middle" fill="#64748B" font-size="10.5">includes onboard pull-up resistor</text>
+    <text x="232" y="313" text-anchor="middle" fill="#64748B" font-size="10.5">Read interval ≥ 2 seconds</text>
+    <text x="232" y="335" text-anchor="middle" fill="#64748B" font-size="10.5">Library: DHT sensor library (Adafruit)</text>
+
+    <text x="106" y="254" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
     <text x="106" y="284" fill="#1E293B" font-size="11" font-weight="700">GND</text>
-    <!-- Right signal pins -->
-    <text x="358" y="264" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">SDA</text>
-    <text x="358" y="299" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">SCL</text>
-  </g>
-  <!-- Wires: MAX30102 -->
-  <line x1="36" y1="255" x2="95" y2="255" stroke="#DC2626" stroke-width="2.5"/>
-  <circle cx="36" cy="255" r="4" fill="#DC2626"/>
-  <line x1="58" y1="280" x2="95" y2="280" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="58" cy="280" r="4" fill="#1E293B"/>
-  <line x1="370" y1="260" x2="475" y2="260" stroke="#2563EB" stroke-width="2.5"/>
-  <path d="M 370 295 L 467 295 A 8 8 0 0 1 483 295 L 515 295" fill="none" stroke="#0D9488" stroke-width="2.5"/>
-
-  <!-- 2. TMP117 Breakout -->
-  <g filter="url(#shadow)">
-    <rect x="95" y="365" width="275" height="125" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-    <rect x="95" y="365" width="275" height="28" rx="8" fill="#DBEAFE"/>
-    <text x="232" y="384" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="700">TMP117 Temp Breakout (0x48)</text>
-    <text x="232" y="411" text-anchor="middle" fill="#475569" font-size="11">Contact / surface temperature only</text>
-    <text x="232" y="429" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Complete I²C breakout • Supply 3.3V</text>
-    <text x="232" y="449" text-anchor="middle" fill="#64748B" font-size="10.5">Library: Adafruit TMP117</text>
-    <text x="232" y="470" text-anchor="middle" fill="#64748B" font-size="10.5">Not a clinical core-body thermometer</text>
-
-    <!-- Left power pins -->
-    <text x="106" y="414" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
-    <text x="106" y="439" fill="#1E293B" font-size="11" font-weight="700">GND</text>
-    <!-- Right signal pins -->
-    <text x="358" y="419" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">SDA</text>
-    <text x="358" y="454" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">SCL</text>
-  </g>
-  <!-- Wires: TMP117 -->
-  <line x1="36" y1="410" x2="95" y2="410" stroke="#DC2626" stroke-width="2.5"/>
-  <circle cx="36" cy="410" r="4" fill="#DC2626"/>
-  <line x1="58" y1="435" x2="95" y2="435" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="58" cy="435" r="4" fill="#1E293B"/>
-  <line x1="370" y1="415" x2="475" y2="415" stroke="#2563EB" stroke-width="2.5"/>
-  <circle cx="475" cy="415" r="4" fill="#2563EB"/>
-  <path d="M 370 450 L 467 450 A 8 8 0 0 1 483 450 L 515 450" fill="none" stroke="#0D9488" stroke-width="2.5"/>
-  <circle cx="515" cy="450" r="4" fill="#0D9488"/>
-
-  <!-- 3. 1.3" SH1106 OLED -->
-  <g filter="url(#shadow)">
-    <rect x="95" y="520" width="275" height="145" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-    <rect x="95" y="520" width="275" height="28" rx="8" fill="#DBEAFE"/>
-    <text x="232" y="539" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="700">1.3" SH1106 OLED (0x3C / 0x3D)</text>
-    <text x="232" y="565" text-anchor="middle" fill="#475569" font-size="11">128×64 Local Display + Waveform</text>
-    <text x="232" y="584" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Check exact pin order (VCC/GND vary!)</text>
-    <text x="232" y="604" text-anchor="middle" fill="#64748B" font-size="10.5">Verify VCC supports 3.3V</text>
-    <text x="232" y="624" text-anchor="middle" fill="#64748B" font-size="10.5">Library: U8g2 (SH1106_128X64_NONAME)</text>
-    <text x="232" y="644" text-anchor="middle" fill="#64748B" font-size="10.5">Confirm I²C address with I²C scanner</text>
-
-    <!-- Left power pins -->
-    <text x="106" y="574" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
-    <text x="106" y="599" fill="#1E293B" font-size="11" font-weight="700">GND</text>
-    <!-- Right signal pins -->
-    <text x="358" y="609" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">SDA</text>
-    <text x="358" y="644" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">SCL</text>
-  </g>
-  <!-- Wires: OLED -->
-  <line x1="36" y1="570" x2="95" y2="570" stroke="#DC2626" stroke-width="2.5"/>
-  <circle cx="36" cy="570" r="4" fill="#DC2626"/>
-  <line x1="58" y1="595" x2="95" y2="595" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="58" cy="595" r="4" fill="#1E293B"/>
-  <line x1="370" y1="605" x2="475" y2="605" stroke="#2563EB" stroke-width="2.5"/>
-  <line x1="370" y1="640" x2="515" y2="640" stroke="#0D9488" stroke-width="2.5"/>
-
-  <!-- 4. DHT22 / AM2302 3-Pin Module -->
-  <g filter="url(#shadow)">
-    <rect x="95" y="700" width="275" height="165" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
-    <rect x="95" y="700" width="275" height="28" rx="8" fill="#EDE9FE"/>
-    <text x="232" y="719" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="700">DHT22 / AM2302 (3-Pin Module)</text>
-    <text x="232" y="746" text-anchor="middle" fill="#475569" font-size="11">Room Temperature &amp; Humidity</text>
-    <text x="232" y="766" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Check module silkscreen (+ / OUT / −)</text>
-    <text x="232" y="786" text-anchor="middle" fill="#64748B" font-size="10.5">Verify 3.3V support; 3-pin board usually</text>
-    <text x="232" y="801" text-anchor="middle" fill="#64748B" font-size="10.5">includes onboard pull-up resistor</text>
-    <text x="232" y="823" text-anchor="middle" fill="#64748B" font-size="10.5">Read interval ≥ 2 seconds</text>
-    <text x="232" y="845" text-anchor="middle" fill="#64748B" font-size="10.5">Library: DHT sensor library (Adafruit)</text>
-
-    <!-- Left power pins -->
-    <text x="106" y="834" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
-    <text x="106" y="854" fill="#1E293B" font-size="11" font-weight="700">GND</text>
-    <!-- Right signal pin -->
-    <text x="358" y="784" text-anchor="end" fill="#7C3AED" font-size="11" font-weight="700">DATA</text>
+    <text x="358" y="289" text-anchor="end" fill="#7C3AED" font-size="11" font-weight="700">DATA</text>
   </g>
   <!-- Wires: DHT22 -->
-  <line x1="36" y1="830" x2="95" y2="830" stroke="#DC2626" stroke-width="2.5"/>
-  <line x1="58" y1="850" x2="95" y2="850" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="58" cy="850" r="4" fill="#1E293B"/>
-  <polyline points="370,780 550,780 550,653 608,653" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-linejoin="round"/>
-  <text x="538" y="720" text-anchor="end" fill="#7C3AED" font-size="11" font-weight="700">GPIO 4</text>
+  <line x1="36" y1="250" x2="95" y2="250" stroke="#DC2626" stroke-width="2.5"/>
+  <circle cx="36" cy="250" r="4" fill="#DC2626"/>
+  <line x1="58" y1="280" x2="95" y2="280" stroke="#1E293B" stroke-width="2.5"/>
+  <line x1="370" y1="285" x2="652" y2="285" stroke="#7C3AED" stroke-width="2.5"/>
 
-  <!-- ==================== RIGHT MODULES (AD8232 + BUZZER + LEDs) ==================== -->
+  <!-- Shared I2C Bus Trunks (GPIO 26 SDA, GPIO 27 SCL) -->
+  <!-- SDA trunk at x=430 (Blue) -->
+  <polyline points="652,355 430,355 430,785" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <!-- SCL trunk at x=465 (Teal) -->
+  <polyline points="652,395 465,395 465,820" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+
+  <rect x="394" y="325" width="110" height="22" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="449" y="340" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="700">I²C (GPIO 26 / 27)</text>
+
+  <!-- 2. MAX30102 Breakout -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="385" width="275" height="125" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="95" y="385" width="275" height="28" rx="8" fill="#DBEAFE"/>
+    <text x="232" y="404" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="700">MAX30102 Pulse &amp; SpO₂ (0x57)</text>
+    <text x="232" y="431" text-anchor="middle" fill="#475569" font-size="11">Optical finger pulse &amp; SpO₂ estimate</text>
+    <text x="232" y="449" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Verify VIN supports 3.3V &amp; I²C pull-up ≤3.3V</text>
+    <text x="232" y="469" text-anchor="middle" fill="#64748B" font-size="10.5">Library: SparkFun MAX3010x + Example 8</text>
+    <text x="232" y="491" text-anchor="middle" fill="#64748B" font-size="10.5">Keep finger still; service FIFO continuously</text>
+
+    <text x="106" y="434" fill="#DC2626" font-size="11" font-weight="700">VIN</text>
+    <text x="106" y="459" fill="#1E293B" font-size="11" font-weight="700">GND</text>
+    <text x="358" y="439" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">SDA</text>
+    <text x="358" y="474" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">SCL</text>
+  </g>
+  <!-- Wires: MAX30102 -->
+  <line x1="36" y1="430" x2="95" y2="430" stroke="#DC2626" stroke-width="2.5"/>
+  <circle cx="36" cy="430" r="4" fill="#DC2626"/>
+  <line x1="58" y1="455" x2="95" y2="455" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="58" cy="455" r="4" fill="#1E293B"/>
+  <line x1="370" y1="435" x2="430" y2="435" stroke="#2563EB" stroke-width="2.5"/>
+  <circle cx="430" cy="435" r="4" fill="#2563EB"/>
+  <path d="M 370 470 L 422 470 A 8 8 0 0 1 438 470 L 465 470" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+  <circle cx="465" cy="470" r="4" fill="#0D9488"/>
+
+  <!-- 3. TMP117 Breakout -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="540" width="275" height="125" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="95" y="540" width="275" height="28" rx="8" fill="#DBEAFE"/>
+    <text x="232" y="559" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="700">TMP117 Temp Breakout (0x48)</text>
+    <text x="232" y="586" text-anchor="middle" fill="#475569" font-size="11">Contact / surface temperature only</text>
+    <text x="232" y="604" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Complete I²C breakout • Supply 3.3V</text>
+    <text x="232" y="624" text-anchor="middle" fill="#64748B" font-size="10.5">Library: Adafruit TMP117</text>
+    <text x="232" y="645" text-anchor="middle" fill="#64748B" font-size="10.5">Not a clinical core-body thermometer</text>
+
+    <text x="106" y="589" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
+    <text x="106" y="614" fill="#1E293B" font-size="11" font-weight="700">GND</text>
+    <text x="358" y="594" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">SDA</text>
+    <text x="358" y="629" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">SCL</text>
+  </g>
+  <!-- Wires: TMP117 -->
+  <line x1="36" y1="585" x2="95" y2="585" stroke="#DC2626" stroke-width="2.5"/>
+  <circle cx="36" cy="585" r="4" fill="#DC2626"/>
+  <line x1="58" y1="610" x2="95" y2="610" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="58" cy="610" r="4" fill="#1E293B"/>
+  <line x1="370" y1="590" x2="430" y2="590" stroke="#2563EB" stroke-width="2.5"/>
+  <circle cx="430" cy="590" r="4" fill="#2563EB"/>
+  <path d="M 370 625 L 422 625 A 8 8 0 0 1 438 625 L 465 625" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+  <circle cx="465" cy="625" r="4" fill="#0D9488"/>
+
+  <!-- 4. 1.3" SH1106 OLED -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="695" width="275" height="150" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="95" y="695" width="275" height="28" rx="8" fill="#DBEAFE"/>
+    <text x="232" y="714" text-anchor="middle" fill="#1E3A8A" font-size="13.5" font-weight="700">1.3" SH1106 OLED (0x3C / 0x3D)</text>
+    <text x="232" y="741" text-anchor="middle" fill="#475569" font-size="11">128×64 Local Display + Waveform</text>
+    <text x="232" y="760" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="600">Check exact pin order (VCC/GND vary!)</text>
+    <text x="232" y="780" text-anchor="middle" fill="#64748B" font-size="10.5">Verify VCC supports 3.3V</text>
+    <text x="232" y="800" text-anchor="middle" fill="#64748B" font-size="10.5">Library: U8g2 (SH1106_128X64_NONAME)</text>
+    <text x="232" y="820" text-anchor="middle" fill="#64748B" font-size="10.5">Confirm I²C address with I²C scanner</text>
+
+    <text x="106" y="834" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
+    <text x="106" y="810" fill="#1E293B" font-size="11" font-weight="700">GND</text>
+    <text x="358" y="789" text-anchor="end" fill="#2563EB" font-size="11" font-weight="700">SDA</text>
+    <text x="358" y="824" text-anchor="end" fill="#0D9488" font-size="11" font-weight="700">SCL</text>
+  </g>
+  <!-- Wires: OLED -->
+  <line x1="36" y1="830" x2="95" y2="830" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="58" y1="806" x2="95" y2="806" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="58" cy="806" r="4" fill="#1E293B"/>
+  <line x1="370" y1="785" x2="430" y2="785" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M 370 820 L 422 820 A 8 8 0 0 1 438 820 L 465 820" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+
+  <!-- ==================== RIGHT MODULES (AD8232, BUZZER, GREEN LED, RED LED) ==================== -->
   <!-- 5. AD8232 ECG Module -->
   <g filter="url(#shadow)">
-    <rect x="1110" y="210" width="345" height="275" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
-    <rect x="1110" y="210" width="345" height="28" rx="8" fill="#FEF3C7"/>
-    <text x="1282" y="229" text-anchor="middle" fill="#92400E" font-size="13.5" font-weight="700">AD8232 Single-Lead ECG Module</text>
+    <rect x="1100" y="210" width="355" height="275" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <rect x="1100" y="210" width="355" height="28" rx="8" fill="#FEF3C7"/>
+    <text x="1277" y="229" text-anchor="middle" fill="#92400E" font-size="13.5" font-weight="700">AD8232 Single-Lead ECG Module</text>
 
-    <!-- Left signal pins -->
-    <text x="1122" y="411" fill="#D97706" font-size="11" font-weight="700">OUTPUT</text>
-    <text x="1122" y="446" fill="#0891B2" font-size="11" font-weight="700">LO+</text>
-    <text x="1122" y="481" fill="#0284C7" font-size="11" font-weight="700">LO−</text>
+    <text x="1112" y="411" fill="#D97706" font-size="11" font-weight="700">OUTPUT</text>
+    <text x="1112" y="446" fill="#0891B2" font-size="11" font-weight="700">LO+</text>
+    <text x="1112" y="481" fill="#0284C7" font-size="11" font-weight="700">LO−</text>
 
-    <!-- Right power pins -->
     <text x="1444" y="339" text-anchor="end" fill="#DC2626" font-size="11" font-weight="700">3.3V</text>
     <text x="1444" y="279" text-anchor="end" fill="#1E293B" font-size="11" font-weight="700">GND</text>
 
-    <!-- Center info -->
-    <text x="1282" y="258" text-anchor="middle" fill="#475569" font-size="11">Analogue ECG signal + Lead-Off detect</text>
-    <text x="1282" y="276" text-anchor="middle" fill="#475569" font-size="10.5">Do NOT add resistors to AD8232 signal path</text>
+    <text x="1277" y="258" text-anchor="middle" fill="#475569" font-size="11">Analogue ECG signal + Lead-Off detect</text>
+    <text x="1277" y="276" text-anchor="middle" fill="#475569" font-size="10.5">Do NOT add resistors to AD8232 signal path</text>
 
-    <!-- 3-lead cable sub-box -->
-    <rect x="1165" y="292" width="235" height="92" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
-    <text x="1282" y="311" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">3.5mm Jack → 3-Lead Cable &amp; Pads</text>
-    <text x="1282" y="329" text-anchor="middle" fill="#78350F" font-size="10.5">Follow exact module/cable docs (RA/LA/RL)</text>
-    <text x="1282" y="346" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="700">NOT medically isolated or certified</text>
-    <text x="1282" y="362" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="600">Use verified battery-only power bank +</text>
-    <text x="1282" y="376" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="600">adult supervision (or signal simulator)</text>
+    <rect x="1160" y="292" width="235" height="92" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="1277" y="311" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">3.5mm Jack → 3-Lead Cable &amp; Pads</text>
+    <text x="1277" y="329" text-anchor="middle" fill="#78350F" font-size="10.5">Follow exact module/cable docs (RA/LA/RL)</text>
+    <text x="1277" y="346" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="700">NOT medically isolated or certified</text>
+    <text x="1277" y="362" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="600">Use verified battery-only power bank +</text>
+    <text x="1277" y="376" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="600">adult supervision (or signal simulator)</text>
   </g>
-  <!-- Wires: AD8232 -->
-  <line x1="992" y1="407" x2="1110" y2="407" stroke="#D97706" stroke-width="2.5"/>
-  <line x1="992" y1="442" x2="1110" y2="442" stroke="#0891B2" stroke-width="2.5"/>
-  <line x1="992" y1="477" x2="1110" y2="477" stroke="#0284C7" stroke-width="2.5"/>
-  <line x1="1455" y1="335" x2="1525" y2="335" stroke="#DC2626" stroke-width="2.5"/>
-  <line x1="1455" y1="275" x2="1495" y2="275" stroke="#1E293B" stroke-width="2.5"/>
+  <line x1="1455" y1="335" x2="1528" y2="335" stroke="#DC2626" stroke-width="2.5"/>
+  <line x1="1455" y1="275" x2="1500" y2="275" stroke="#1E293B" stroke-width="2.5"/>
 
   <!-- 6. Active Buzzer Module -->
   <g filter="url(#shadow)">
-    <rect x="1110" y="510" width="345" height="110" rx="8" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/>
-    <rect x="1110" y="510" width="345" height="28" rx="8" fill="#FCE7F3"/>
-    <text x="1282" y="529" text-anchor="middle" fill="#831843" font-size="13.5" font-weight="700">Active Buzzer Module</text>
+    <rect x="1100" y="510" width="355" height="110" rx="8" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/>
+    <rect x="1100" y="510" width="355" height="28" rx="8" fill="#FCE7F3"/>
+    <text x="1277" y="529" text-anchor="middle" fill="#831843" font-size="13.5" font-weight="700">Active Buzzer Module</text>
 
-    <text x="1122" y="561" fill="#DB2777" font-size="11" font-weight="700">SIG / I/O</text>
+    <text x="1112" y="561" fill="#DB2777" font-size="11" font-weight="700">SIG / I/O</text>
     <text x="1444" y="556" text-anchor="end" fill="#1E293B" font-size="11" font-weight="700">GND</text>
     <text x="1444" y="591" text-anchor="end" fill="#DC2626" font-size="11" font-weight="700">VCC</text>
 
-    <text x="1282" y="557" text-anchor="middle" fill="#475569" font-size="10.5">Verify voltage (3.3V vs 5V) &amp; active level</text>
-    <text x="1282" y="574" text-anchor="middle" fill="#9D174D" font-size="10.5" font-weight="600">(Active-HIGH or Active-LOW per datasheet)</text>
-    <text x="1282" y="594" text-anchor="middle" fill="#64748B" font-size="10.5">Use NPN transistor (BC548) driver if buzzer</text>
-    <text x="1282" y="609" text-anchor="middle" fill="#64748B" font-size="10.5">current exceeds ESP32 GPIO limit</text>
+    <text x="1277" y="557" text-anchor="middle" fill="#475569" font-size="10.5">Verify voltage (3.3V vs 5V) &amp; active level</text>
+    <text x="1277" y="574" text-anchor="middle" fill="#9D174D" font-size="10.5" font-weight="600">(Active-HIGH or Active-LOW per datasheet)</text>
+    <text x="1277" y="594" text-anchor="middle" fill="#64748B" font-size="10.5">Use NPN transistor (BC548) driver if buzzer</text>
+    <text x="1277" y="609" text-anchor="middle" fill="#64748B" font-size="10.5">current exceeds ESP32 GPIO limit</text>
   </g>
-  <!-- Wires: Active Buzzer -->
-  <line x1="992" y1="557" x2="1110" y2="557" stroke="#DB2777" stroke-width="2.5"/>
-  <line x1="1455" y1="552" x2="1495" y2="552" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="1495" cy="552" r="4" fill="#1E293B"/>
-  <!-- Dashed VCC note for buzzer (hop over GND rail at x=1495 cleanly) -->
-  <path d="M 1455 587 L 1487 587 A 8 8 0 0 1 1503 587 L 1515 587" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
-  <rect x="1515" y="575" width="70" height="24" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
-  <text x="1550" y="591" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="700">Per spec</text>
+  <line x1="1455" y1="552" x2="1500" y2="552" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="1500" cy="552" r="4" fill="#1E293B"/>
+  <path d="M 1455 587 L 1492 587 A 8 8 0 0 1 1508 587 L 1518 587" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <rect x="1518" y="575" width="66" height="24" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1551" y="591" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="700">Per spec</text>
 
-  <!-- 7. Red LED + 470 Ohm Resistor -->
+  <!-- 7. Status LED (Green) -> GPIO 14 -->
   <g filter="url(#shadow)">
-    <rect x="1110" y="640" width="345" height="62" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
-    <text x="1122" y="675" fill="#991B1B" font-size="12" font-weight="700">Alert LED (Red)</text>
+    <rect x="1100" y="640" width="355" height="62" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="1112" y="675" fill="#166534" font-size="12" font-weight="700">Status LED (Green)</text>
     <text x="1256" y="693" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">470Ω ¼W</text>
-    <!-- Resistor -->
     <use href="#resistor-h" x="1225" y="670"/>
-    <!-- Wire to LED -->
     <line x1="1287" y1="670" x2="1340" y2="670" stroke="#475569" stroke-width="2.5"/>
-    <!-- Red LED Symbol -->
-    <polygon points="1340,658 1340,682 1366,670" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
-    <line x1="1366" y1="658" x2="1366" y2="682" stroke="#991B1B" stroke-width="2.5"/>
-    <text x="1328" y="663" fill="#DC2626" font-size="11" font-weight="700">+</text>
+    <polygon points="1340,658 1340,682 1366,670" fill="#22C55E" stroke="#166534" stroke-width="2"/>
+    <line x1="1366" y1="658" x2="1366" y2="682" stroke="#166534" stroke-width="2.5"/>
+    <text x="1328" y="663" fill="#16A34A" font-size="11" font-weight="700">+</text>
     <text x="1371" y="663" fill="#1E293B" font-size="11" font-weight="700">−</text>
     <text x="1376" y="694" text-anchor="middle" fill="#64748B" font-size="9.5">Anode (long) → Cathode (short)</text>
     <line x1="1366" y1="670" x2="1455" y2="670" stroke="#1E293B" stroke-width="2.5"/>
   </g>
-  <!-- Wires: Red LED -->
-  <polyline points="992,647 1050,647 1050,670 1110,670" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round"/>
-  <polyline points="1110,670 1115,670 1115,652 1225,652 1225,670" fill="none" stroke="#DC2626" stroke-width="2"/>
-  <line x1="1455" y1="670" x2="1495" y2="670" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="1495" cy="670" r="4" fill="#1E293B"/>
+  <polyline points="1100,670 1105,670 1105,652 1225,652 1225,670" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <line x1="1455" y1="670" x2="1500" y2="670" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="1500" cy="670" r="4" fill="#1E293B"/>
 
-  <!-- 8. Green LED + 470 Ohm Resistor -->
+  <!-- 8. Alert LED (Red) -> GPIO 12 -->
   <g filter="url(#shadow)">
-    <rect x="1110" y="720" width="345" height="62" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
-    <text x="1122" y="755" fill="#166534" font-size="12" font-weight="700">Status LED (Green)</text>
+    <rect x="1100" y="720" width="355" height="62" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="1112" y="755" fill="#991B1B" font-size="12" font-weight="700">Alert LED (Red)</text>
     <text x="1256" y="773" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">470Ω ¼W</text>
-    <!-- Resistor -->
     <use href="#resistor-h" x="1225" y="750"/>
-    <!-- Wire to LED -->
     <line x1="1287" y1="750" x2="1340" y2="750" stroke="#475569" stroke-width="2.5"/>
-    <!-- Green LED Symbol -->
-    <polygon points="1340,738 1340,762 1366,750" fill="#22C55E" stroke="#166534" stroke-width="2"/>
-    <line x1="1366" y1="738" x2="1366" y2="762" stroke="#166534" stroke-width="2.5"/>
-    <text x="1328" y="743" fill="#16A34A" font-size="11" font-weight="700">+</text>
+    <polygon points="1340,738 1340,762 1366,750" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+    <line x1="1366" y1="738" x2="1366" y2="762" stroke="#991B1B" stroke-width="2.5"/>
+    <text x="1328" y="743" fill="#DC2626" font-size="11" font-weight="700">+</text>
     <text x="1371" y="743" fill="#1E293B" font-size="11" font-weight="700">−</text>
-    <text x="1376" y="774" text-anchor="middle" fill="#64748B" font-size="9.5">Anode (long) → Cathode (short)</text>
+    <text x="1376" y="774" text-anchor="middle" fill="#64748B" font-size="9.5">Keeps GPIO 12 LOW at boot!</text>
     <line x1="1366" y1="750" x2="1455" y2="750" stroke="#1E293B" stroke-width="2.5"/>
   </g>
-  <!-- Wires: Green LED -->
-  <polyline points="992,717 1050,717 1050,750 1110,750" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linejoin="round"/>
-  <polyline points="1110,750 1115,750 1115,732 1225,732 1225,750" fill="none" stroke="#16A34A" stroke-width="2"/>
-  <line x1="1455" y1="750" x2="1495" y2="750" stroke="#1E293B" stroke-width="2.5"/>
-  <circle cx="1495" cy="750" r="4" fill="#1E293B"/>
+  <polyline points="1100,750 1105,750 1105,732 1225,732 1225,750" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <line x1="1455" y1="750" x2="1500" y2="750" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="1500" cy="750" r="4" fill="#1E293B"/>
+
+  <!-- ==================== 6 BREADBOARD-TO-RIGHT SIGNAL JUMPERS (ZERO CROSSINGS) ==================== -->
+  <!-- GPIO 34 -> AD8232 OUTPUT -->
+  <polyline points="652,439 572,439 572,772 978,772 978,407 1100,407" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- GPIO 35 -> AD8232 LO+ -->
+  <polyline points="652,479 586,479 586,790 996,790 996,442 1100,442" fill="none" stroke="#0891B2" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- GPIO 32 -> AD8232 LO- -->
+  <polyline points="652,519 600,519 600,808 1014,808 1014,477 1100,477" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- GPIO 13 -> Active Buzzer SIG -->
+  <polyline points="652,559 614,559 614,826 1032,826 1032,557 1100,557" fill="none" stroke="#DB2777" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- GPIO 14 -> Green LED -->
+  <polyline points="652,599 628,599 628,844 1050,844 1050,670 1100,670" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- GPIO 12 -> Red LED -->
+  <polyline points="652,639 642,639 642,862 1068,862 1068,750 1100,750" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- ==================== 5V USB POWER BANK (Drawn over jumpers like physical cable) ==================== -->
+  <line x1="777" y1="754" x2="777" y2="884" stroke="#EA580C" stroke-width="5"/>
+  <rect x="734" y="800" width="86" height="18" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+  <text x="777" y="813" text-anchor="middle" fill="#C2410C" font-size="10" font-weight="700">5V Micro-USB</text>
+  <g filter="url(#shadow)">
+    <rect x="637" y="884" width="280" height="66" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+    <text x="777" y="905" text-anchor="middle" fill="#9A3412" font-size="13" font-weight="700">5V USB Power Bank (Battery-Only)</text>
+    <text x="777" y="922" text-anchor="middle" fill="#C2410C" font-size="10.5">USB-A to Micro-USB Data Cable</text>
+    <text x="777" y="938" text-anchor="middle" fill="#9A3412" font-size="10" font-weight="600">DO NOT plug into laptop/mains during ECG demo</text>
+  </g>
 
   <!-- ==================== BOTTOM CHECKLIST & PIN SUMMARY ==================== -->
   <g filter="url(#shadow)">
-    <rect x="24" y="968" width="1552" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-    <rect x="24" y="968" width="1552" height="28" rx="10" fill="#F1F5F9"/>
-    <text x="44" y="987" fill="#0F172A" font-size="13" font-weight="700">Pre-Power Verification Checklist (Mandatory Before Turning Power ON)</text>
+    <rect x="24" y="1002" width="1552" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="24" y="1002" width="1552" height="26" rx="10" fill="#F1F5F9"/>
+    <text x="44" y="1020" fill="#0F172A" font-size="12.5" font-weight="700">Single-Side Breadboard Checklist (Verify Before Powering ON)</text>
 
-    <text x="44" y="1014" fill="#1E293B" font-size="12" font-weight="700">1. ESP32S Pin Check:</text>
-    <text x="188" y="1014" fill="#475569" font-size="12">Match silkscreen labels (GPIO 21=SDA, 22=SCL, 4=DHT22, 34=ECG OUT, 32=LO+, 33=LO−, 25=Buzzer, 26=Red LED, 27=Green LED).</text>
+    <text x="44" y="1044" fill="#1E293B" font-size="11.5" font-weight="700">1. Edge Mounting:</text>
+    <text x="165" y="1044" fill="#475569" font-size="11.5">Left pins insert into breadboard column e; right pins overhang the edge unused. Match silkscreen GPIO numbers (34 may be near 35/32).</text>
 
-    <text x="44" y="1036" fill="#1E293B" font-size="12" font-weight="700">2. Voltage &amp; Pull-ups:</text>
-    <text x="188" y="1036" fill="#475569" font-size="12">Confirm every breakout accepts 3.3V at VIN/VCC and I²C SDA/SCL are NOT pulled up to 5V. Check OLED &amp; DHT22 pin labels (order varies by brand).</text>
+    <text x="44" y="1065" fill="#1E293B" font-size="11.5" font-weight="700">2. Remapped I²C &amp; DHT22:</text>
+    <text x="215" y="1065" fill="#475569" font-size="11.5">Sketch uses Wire.begin(26, 27) for MAX30102/TMP117/OLED and GPIO 25 for DHT22 (USE_SINGLE_SIDE_PINS = 1 in smart_health_monitor.ino).</text>
 
-    <text x="44" y="1058" fill="#1E293B" font-size="12" font-weight="700">3. Buzzer &amp; LEDs:</text>
-    <text x="188" y="1058" fill="#475569" font-size="12">Both LEDs require 470Ω resistors to GND. Test buzzer polarity/current separately first; add BC548 NPN driver if current exceeds GPIO limit.</text>
+    <text x="44" y="1086" fill="#B91C1C" font-size="11.5" font-weight="700">3. GPIO 12 Boot Rule:</text>
+    <text x="188" y="1086" fill="#7F1D1D" font-size="11.5">ONLY connect Red LED (+ 470Ω → GND) to GPIO 12. Never connect I²C, DHT22, or pull-ups to GPIO 12 or ESP32 will fail to boot.</text>
 
-    <text x="44" y="1080" fill="#B91C1C" font-size="12" font-weight="700">4. ECG &amp; Test Order:</text>
-    <text x="188" y="1080" fill="#7F1D1D" font-size="12">Test one module at a time (ESP32 → I²C Scanner → TMP117 → DHT22 → OLED → MAX30102 → AD8232). For AD8232 electrodes, use ONLY battery power bank + adult supervision.</text>
+    <text x="44" y="1107" fill="#1E293B" font-size="11.5" font-weight="700">4. 3.3V &amp; ECG Safety:</text>
+    <text x="188" y="1107" fill="#475569" font-size="11.5">Verify 3.3V compatibility on all modules; check buzzer polarity/current; use battery power bank ONLY when testing AD8232 electrodes.</text>
   </g>
 </svg>

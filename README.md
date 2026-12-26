@@ -13,7 +13,7 @@ Educational Class 7 Science Exhibition prototype based on [Smart_Health_Wellbein
 ## Project Files
 
 - [Smart_Health_Wellbeing_Project_Detailed_Guide.docx](./Smart_Health_Wellbeing_Project_Detailed_Guide.docx) — Original project guide
-- [circuit_diagram.svg](./circuit_diagram.svg) — Full schematic diagram (default guide pinout)
+- [circuit_diagram.svg](./circuit_diagram.svg) — Full schematic diagram (single-side breadboard edge pinout)
 - [sketch_dec26b/sketch_dec26b.ino](./sketch_dec26b/sketch_dec26b.ino) — Basic ESP32 serial test (verified)
 - [blynk_test/blynk_test.ino](./blynk_test/blynk_test.ino) — Wi-Fi + Blynk dummy-data test for `V0`–`V6` (verified)
 - [smart_health_monitor/smart_health_monitor.ino](./smart_health_monitor/smart_health_monitor.ino) — Integrated multi-sensor starter sketch
