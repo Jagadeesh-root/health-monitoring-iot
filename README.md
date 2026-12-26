@@ -40,6 +40,39 @@ Because a 38-pin ESP32S covers one side of a single 830-point breadboard, two pi
 > **Note on `GPIO 12`:** On ESP32, `GPIO 12` selects flash voltage at boot. Never attach pull-up sensors (I²C, DHT22) to `GPIO 12`; driving an LED (`GPIO 12 → 470Ω → LED → GND`) keeps it LOW safely at boot.
 > **Note on `43`:** ESP32S does not have GPIO 43—the pin next to `35`/`32` is **`GPIO 34`**.
 
+### 1.1 Circuit Diagram
+
+![Single-Side Breadboard Circuit Diagram](./circuit_diagram.svg)
+
+Open [circuit_diagram.svg](./circuit_diagram.svg) in any browser to zoom/print.
+
+### 1.2 Step-by-Step Hardware Wiring (Single-Side Breadboard)
+
+**Power OFF the ESP32 before connecting any wires.**
+
+1. **Mount ESP32S & Power Rails:**
+   - Seat the ESP32S on the edge of the 830-point breadboard so the usable pins (`3V3`, `GND`, `12, 14, 13, 27, 26, 25, 32, 35, 34`) plug into the breadboard tie-points and the opposite row overhangs the edge.
+   - Jumper ESP32 **`3V3`** → breadboard **`+` (red) rail**, and ESP32 **`GND`** → breadboard **`−` (black/blue) rail**.
+   - **Rule:** Only power modules rated for **3.3V** from the `+` rail; connect every module's `GND` to the `−` rail.
+2. **Shared I²C Bus (`MAX30102`, `TMP117`, `1.3" SH1106 OLED`):**
+   - Pick two unused breadboard rows as your shared `SDA` and `SCL` junction rows (or daisy-chain):
+   - Connect ESP32 **`GPIO 26`** → `SDA` of **MAX30102**, **TMP117**, and **SH1106 OLED**.
+   - Connect ESP32 **`GPIO 27`** → `SCL` of **MAX30102**, **TMP117**, and **SH1106 OLED**.
+   - Connect `VIN`/`VCC` → `3.3V` (`+` rail) and `GND` → `−` rail *(verify OLED pin order `VCC`/`GND`/`SCL`/`SDA` on your module silkscreen—brands vary!)*.
+3. **DHT22 / AM2302 (3-Pin Module):**
+   - Check module labels (`+` / `OUT` / `−`): `VCC` → `3.3V` (`+` rail), `GND` → `−` rail, `DATA` → ESP32 **`GPIO 25`**.
+   - Inspect the 3-pin board for an onboard pull-up resistor before adding an external one.
+4. **AD8232 ECG Module:**
+   - `3.3V` → `3.3V` (`+` rail), `GND` → `−` rail.
+   - `OUTPUT` → ESP32 **`GPIO 34`**, `LO+` → ESP32 **`GPIO 35`**, `LO−` → ESP32 **`GPIO 32`**.
+   - Do **not** add resistors to the AD8232 signal path. Use **battery power bank only** (never PC/mains) before attaching electrode pads to a person.
+5. **Indicator LEDs (Red & Green):**
+   - **Red LED:** ESP32 **`GPIO 12`** → **`470Ω ¼W`** resistor → LED **anode (`+`, long leg)** → LED **cathode (`−`, short leg)** → `GND` (`−` rail).
+   - **Green LED:** ESP32 **`GPIO 14`** → **`470Ω ¼W`** resistor → LED **anode (`+`, long leg)** → LED **cathode (`−`, short leg)** → `GND` (`−` rail).
+6. **Active Buzzer Module:**
+   - `SIG` / `I/O` → ESP32 **`GPIO 13`**, `GND` → `−` rail.
+   - Check the buzzer module's **voltage (`3.3V` vs `5V`), active polarity (`HIGH` vs `LOW`), and current draw** before connecting `VCC` (use an NPN transistor driver such as **BC548** if current exceeds GPIO limits).
+
 ---
 
 ## 2. Step-by-Step Software Setup (macOS)
