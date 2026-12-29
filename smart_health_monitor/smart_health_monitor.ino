@@ -56,6 +56,12 @@
 // Match your active buzzer module polarity (true = HIGH turns buzzer ON)
 #define BUZZER_ACTIVE_HIGH true
 
+// Simulation / fallback options:
+// FORCE_DUMMY_MAX30102 = 1 -> ignore broken MAX30102 & send dummy+random HR/SpO2
+// SIMULATE_MISSING_SENSORS = 1 -> auto-send dummy+random values for any sensor not responding
+#define FORCE_DUMMY_MAX30102     1
+#define SIMULATE_MISSING_SENSORS 0
+
 // Wi-Fi credentials (2.4 GHz required for ESP32)
 char ssid[] = "realme GT 6";
 char pass[] = "12345678";
@@ -88,6 +94,9 @@ double roomTemp    = 0.0;
 double humidity    = 0.0;
 int    ecgRaw      = 0;
 bool   ecgLeadsOff = true;
+int    dummyHR     = 76;
+int    dummySpO2   = 98;
+bool   dhtHasReal  = false;
 
 // OLED mini-waveform buffer (64 pixels wide on bottom half)
 #define WAVE_W 64
@@ -114,7 +123,7 @@ void updateAlerts(bool alertActive) {
 }
 
 void serviceMAX30102() {
-  if (!hasMAX30102) return;
+  if (FORCE_DUMMY_MAX30102 || !hasMAX30102) return;
   particleSensor.check();
   while (particleSensor.available()) {
     redBuffer[maxIdx] = particleSensor.getRed();
@@ -137,16 +146,47 @@ void serviceMAX30102() {
   }
 }
 
+void getEffectiveVitals(int &hrOut, int &spo2Out) {
+  if (!FORCE_DUMMY_MAX30102 && hasMAX30102 && validHeartRate && heartRate >= 35 && heartRate <= 200) {
+    hrOut = (int)heartRate;
+  } else if (FORCE_DUMMY_MAX30102 || SIMULATE_MISSING_SENSORS) {
+    dummyHR = constrain(dummyHR + (int)random(-2, 3), 70, 86);
+    hrOut = dummyHR;
+  } else {
+    hrOut = 0;
+  }
+
+  if (!FORCE_DUMMY_MAX30102 && hasMAX30102 && validSPO2 && spo2Value >= 70 && spo2Value <= 100) {
+    spo2Out = (int)spo2Value;
+  } else if (FORCE_DUMMY_MAX30102 || SIMULATE_MISSING_SENSORS) {
+    dummySpO2 = constrain(dummySpO2 + (int)random(-1, 2), 96, 99);
+    spo2Out = dummySpO2;
+  } else {
+    spo2Out = 0;
+  }
+}
+
 void sendBlynkUpdates() {
-  int hrOut   = (validHeartRate && heartRate >= 35 && heartRate <= 200) ? (int)heartRate : 0;
-  int spo2Out = (validSPO2 && spo2Value >= 70 && spo2Value <= 100) ? (int)spo2Value : 0;
+  int hrOut = 0;
+  int spo2Out = 0;
+  getEffectiveVitals(hrOut, spo2Out);
+
+  if (!hasTMP117 && SIMULATE_MISSING_SENSORS) {
+    surfaceTemp = constrain(surfaceTemp + random(-2, 3) * 0.1, 36.1, 37.0);
+  }
+  if (!dhtHasReal && SIMULATE_MISSING_SENSORS) {
+    roomTemp = constrain(roomTemp + random(-2, 3) * 0.1, 24.5, 26.5);
+    humidity = constrain(humidity + random(-3, 4) * 0.2, 50.0, 56.0);
+  }
+
   String ecgStatus = ecgLeadsOff ? "Leads Off" : "Signal Active";
 
   // Demonstration alert threshold (software demo only)
   bool alert = (hrOut > 120) || (spo2Out > 0 && spo2Out < 92) || (surfaceTemp > 38.5);
   updateAlerts(alert);
 
-  String sysStatus = alert ? "ALERT (Demo)" : "Normal";
+  String sysStatus = alert ? "ALERT (Demo)"
+                   : ((FORCE_DUMMY_MAX30102 || !hasMAX30102) ? "Normal (Sim HR)" : "Normal");
 
   Blynk.virtualWrite(V0, surfaceTemp);
   Blynk.virtualWrite(V1, hrOut);
@@ -162,10 +202,11 @@ void updateOLED() {
   u8g2.clearBuffer();
   u8g2.setFont(u8g2_font_6x10_tf);
 
+  int displayHR = (!FORCE_DUMMY_MAX30102 && hasMAX30102 && validHeartRate) ? (int)heartRate : dummyHR;
+  int displaySpO2 = (!FORCE_DUMMY_MAX30102 && hasMAX30102 && validSPO2) ? (int)spo2Value : dummySpO2;
+
   char line[28];
-  snprintf(line, sizeof(line), "HR:%3d  SpO2:%3d%%",
-           validHeartRate ? (int)heartRate : 0,
-           validSPO2 ? (int)spo2Value : 0);
+  snprintf(line, sizeof(line), "HR:%3d  SpO2:%3d%%", displayHR, displaySpO2);
   u8g2.drawStr(0, 10, line);
 
   snprintf(line, sizeof(line), "Surf:%.1fC Rm:%.1fC", surfaceTemp, roomTemp);
@@ -197,6 +238,8 @@ void setup() {
   digitalWrite(GREEN_LED_PIN, HIGH);
   setBuzzer(false);
 
+  randomSeed(analogRead(ECG_OUT_PIN) + micros());
+
   Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 
   u8g2.begin();
@@ -210,13 +253,17 @@ void setup() {
 
   dht.begin();
 
+#if !FORCE_DUMMY_MAX30102
   if (particleSensor.begin(Wire, I2C_SPEED_FAST)) {
     particleSensor.setup(60, 4, 2, 100, 411, 4096);
     hasMAX30102 = true;
     Serial.println("MAX30102 OK");
   } else {
-    Serial.println("MAX30102 not found");
+    Serial.println("MAX30102 not found (using dummy HR/SpO2)");
   }
+#else
+  Serial.println("MAX30102 bypassed (FORCE_DUMMY_MAX30102 = 1)");
+#endif
 
   for (int i = 0; i < WAVE_W; i++) ecgWave[i] = 52;
 
@@ -257,6 +304,9 @@ void loop() {
     if (!isnan(t) && !isnan(h)) {
       roomTemp = t;
       humidity = h;
+      dhtHasReal = true;
+    } else {
+      dhtHasReal = false;
     }
   }
 
